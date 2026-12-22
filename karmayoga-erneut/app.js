@@ -229,7 +229,7 @@ function sendViaEmail() {
   );
 
   const body = encodeURIComponent(
-    `Om Namo Narayanaya liebe Seminarhaus-Leitung,\n\n` +
+    `Om Namo Narayanaya liebe Ashram-Leitung,\n\n` +
     `ich war bereits als Karma Yogi bei euch und möchte mich gerne erneut anmelden:\n\n` +
     `• Name: ${data.fullName}${data.spiritualName ? ` (${data.spiritualName})` : ""}\n` +
     `• Zeitraum: ${formatDate(data.arrivalDate)} bis ${formatDate(data.departureDate)}${durationSuffix}\n` +

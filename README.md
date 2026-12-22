@@ -1,6 +1,6 @@
 # 🕉️ Yoga Vidya Karma Yoga Fragebogen & Anmeldung
 
-Eine übersichtliche, einladende und spirituell gestaltete Web-Seite im **Yoga Vidya Stil**, die speziell für **Karma Yoginis und Karma Yogis** entwickelt wurde, um sich einfach und unkompliziert für ihren Dienst im Seminarhaus vorzustellen und anzumelden.
+Eine übersichtliche, einladende und spirituell gestaltete Web-Seite im **Yoga Vidya Stil**, die speziell für **Karma Yoginis und Karma Yogis** entwickelt wurde, um sich einfach und unkompliziert für ihren Dienst im Ashram vorzustellen und anzumelden.
 
 ---
 
@@ -35,7 +35,7 @@ Eine übersichtliche, einladende und spirituell gestaltete Web-Seite im **Yoga V
 
 9. **Einfaches Absenden & Bestätigung:**
    - Direkte Zusammenfassung der Angaben auf dem Bildschirm.
-   - 1-Klick-Weiterleitung per formatierter E-Mail an das Seminarhaus.
+   - 1-Klick-Weiterleitung per formatierter E-Mail an den Ashram.
    - Druck- / PDF-Speicherfunktion für die eigenen Unterlagen.
    - Automatisches Zwischenspeichern des Entwurfs im Browser (damit beim Tippen nichts verloren geht).
 

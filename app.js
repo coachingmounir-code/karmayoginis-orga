@@ -1,5 +1,5 @@
 /**
- * Karma Yoga Anmeldung - Yoga Vidya Seminarhaus
+ * Karma Yoga Anmeldung - Yoga Vidya Ashram
  * Streamlined & Focused Karma Yogi Experience
  */
 
@@ -192,8 +192,8 @@ function sendViaEmail() {
   const subject = encodeURIComponent(`Karma Yoga Anmeldung: ${data.fullName} (${data.karmaModel === "6h" ? "6 Std. 100%" : "3 Std. 50%"})`);
 
   const body = encodeURIComponent(
-    `Om Namo Narayanaya liebe Seminarhaus-Leitung,\n\n` +
-    `ich möchte mich gerne für Karma Yoga im Seminarhaus anmelden:\n\n` +
+    `Om Namo Narayanaya liebe Ashram-Leitung,\n\n` +
+    `ich möchte mich gerne für Karma Yoga im Ashram anmelden:\n\n` +
     `• Name: ${data.fullName} ${data.spiritualName ? `(${data.spiritualName})` : ""}\n` +
     `• Zeitraum: ${formatDate(data.arrivalDate)} bis ${formatDate(data.departureDate)}\n` +
     `• Gewähltes Modell: ${data.karmaModel === "6h" ? "6 Stunden täglich (100% Seva • Kost & Logis frei)" : "50% (3 Stunden täglich • Freiraum für Praxis)"}\n` +
