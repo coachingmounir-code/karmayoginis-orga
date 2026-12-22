@@ -1,0 +1,1425 @@
+/* ==========================================================================
+   YOGA VIDYA STIL - KARMA YOGI FRAGEBOGEN & ANMELDUNG
+   Farben: Safran (#E67E22), Tiefsafran (#D35400), Sonnengold (#F39C12), 
+           Sandelholz/Creme (#FCF9F2, #FFFDF9), Waldgrün (#2E7D32)
+   ========================================================================== */
+
+:root {
+  --yv-saffron: #E67E22;
+  --yv-saffron-dark: #C0392B;
+  --yv-saffron-deep: #D35400;
+  --yv-saffron-light: #FAD7A0;
+  --yv-saffron-soft: #FEF6E9;
+  --yv-gold: #F39C12;
+  --yv-gold-light: #FCF3CF;
+  --yv-cream-bg: #FCF9F2;
+  --yv-card-bg: #FFFFFF;
+  --yv-earth: #4A3B32;
+  --yv-earth-light: #795548;
+  --yv-forest-green: #2E7D32;
+  --yv-forest-light: #E8F5E9;
+  --yv-text-dark: #2C221E;
+  --yv-text-muted: #6E6259;
+  --yv-border: #EADBCE;
+  --yv-shadow-sm: 0 2px 8px rgba(138, 80, 28, 0.06);
+  --yv-shadow-md: 0 6px 20px rgba(138, 80, 28, 0.10);
+  --yv-shadow-lg: 0 12px 36px rgba(138, 80, 28, 0.14);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-full: 9999px;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Outfit", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base Reset & Typography */
+html {
+  box-sizing: border-box;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--yv-cream-bg);
+  color: var(--yv-text-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  width: 100%;
+  min-width: 320px;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(243, 156, 18, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(230, 126, 34, 0.06) 0%, transparent 40%);
+}
+
+/* Header */
+.header-top {
+  background: #FFFFFF;
+  border-bottom: 2px solid #FAD7A1;
+  color: var(--yv-text-dark);
+  padding: 0.85rem 1.25rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(138, 80, 28, 0.05);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.header-container {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+}
+
+.logo-brand {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.logo-circle {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.brand-text h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(0.72rem, 2.2vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: clamp(1px, 0.35vw, 2.5px);
+  color: #D35400;
+  text-transform: uppercase;
+  margin: 0 0 2px 0;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-text h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 4.5vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: clamp(0.2px, 0.2vw, 1px);
+  color: #8B2E16;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Hero Banner */
+.hero-spiritual-banner {
+  background: linear-gradient(180deg, #FDEBD0 0%, var(--yv-cream-bg) 100%);
+  padding: 1.5rem 1.25rem 1.25rem;
+  text-align: center;
+  border-bottom: 1px solid var(--yv-border);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.hero-spiritual-banner::before {
+  content: "ॐ";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(8rem, 24vw, 16rem);
+  color: rgba(230, 126, 34, 0.035);
+  font-family: var(--font-serif);
+  pointer-events: none;
+  z-index: 0;
+  line-height: 1;
+}
+
+.hero-content {
+  max-width: 780px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 4.2vw, 1.85rem);
+  color: var(--yv-earth);
+  line-height: 1.25;
+  margin-bottom: 0.45rem;
+}
+
+.hero-lead {
+  font-size: clamp(0.88rem, 2.4vw, 0.98rem);
+  color: var(--yv-text-muted);
+  margin-bottom: 0;
+  line-height: 1.5;
+}
+
+.quote-box {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px dashed var(--yv-saffron);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-style: italic;
+  color: var(--yv-earth-light);
+  font-size: 0.92rem;
+  box-shadow: var(--yv-shadow-sm);
+}
+
+.quote-box .author {
+  font-weight: 600;
+  font-style: normal;
+  color: var(--yv-saffron-deep);
+}
+
+/* Main Container */
+.main-wrapper {
+  max-width: 860px;
+  margin: 1.5rem auto 3rem;
+  padding: 0 1.25rem;
+  width: 100%;
+}
+
+/* Card Container */
+.spiritual-card {
+  background: var(--yv-card-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--yv-border);
+  box-shadow: var(--yv-shadow-lg);
+  padding: 2rem 2.25rem;
+  position: relative;
+  width: 100%;
+}
+
+/* Form Sections */
+.form-section {
+  padding-bottom: 2.25rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 1.5px dashed var(--yv-border);
+}
+
+.form-section:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-badge {
+  background: var(--yv-saffron);
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(230, 126, 34, 0.3);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--yv-earth);
+  line-height: 1.3;
+}
+
+.section-desc {
+  font-size: 0.9rem;
+  color: var(--yv-text-muted);
+  margin-top: 0.2rem;
+}
+
+/* Form Inputs & Grid */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--yv-earth);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.form-label .required-star {
+  color: var(--yv-saffron-dark);
+}
+
+.form-help {
+  font-size: 0.8rem;
+  font-weight: normal;
+  color: var(--yv-text-muted);
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid var(--yv-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 1rem; /* 16px prevents iOS Safari auto-zoom on focus */
+  color: var(--yv-text-dark);
+  background-color: #FAFAF7;
+  transition: var(--transition);
+  min-height: 48px;
+  box-sizing: border-box;
+}
+
+.form-input:focus, .form-textarea:focus {
+  outline: none;
+  border-color: var(--yv-saffron);
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.15);
+}
+
+/* Touch & iOS optimization for native date pickers */
+input[type="date"].form-input {
+  min-height: 48px;
+  line-height: 1.4;
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #FAFAF7;
+}
+
+.form-textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Choice Cards (Radio 3h vs 6h) */
+.choice-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 680px) {
+  .choice-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.choice-card {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.choice-card input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choice-card-inner {
+  border: 2px solid var(--yv-border);
+  border-radius: var(--radius-md);
+  padding: 1.4rem;
+  background: #FCFBF7;
+  transition: var(--transition);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.choice-card:hover .choice-card-inner {
+  border-color: var(--yv-saffron-light);
+  background: #FFFDF9;
+  transform: translateY(-2px);
+  box-shadow: var(--yv-shadow-sm);
+}
+
+.choice-card input:checked + .choice-card-inner {
+  border-color: var(--yv-saffron);
+  background: var(--yv-saffron-soft);
+  box-shadow: 0 4px 14px rgba(230, 126, 34, 0.15);
+}
+
+.choice-badge-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.choice-badge-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.choice-icon {
+  font-size: 1.8rem;
+}
+
+.choice-status-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  background: #EADBCE;
+  color: var(--yv-earth);
+}
+
+.choice-card input:checked + .choice-card-inner .choice-status-pill {
+  background: var(--yv-saffron);
+  color: white;
+}
+
+/* Checkmark indicator in top right */
+.choice-check-indicator {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--yv-border);
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  color: transparent;
+}
+
+.choice-card:hover .choice-check-indicator {
+  border-color: var(--yv-saffron-light);
+}
+
+.choice-check-indicator .check-svg {
+  width: 15px;
+  height: 15px;
+  opacity: 0;
+  transform: scale(0.4);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  fill: #FFFFFF;
+}
+
+.choice-card input:checked + .choice-card-inner .choice-check-indicator {
+  background: linear-gradient(135deg, #E67E22 0%, #D35400 100%);
+  border-color: #D35400;
+  box-shadow: 0 3px 10px rgba(211, 84, 0, 0.35);
+  transform: scale(1.08);
+}
+
+.choice-card input:checked + .choice-card-inner .choice-check-indicator .check-svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.choice-title {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--yv-earth);
+  margin-bottom: 0.4rem;
+}
+
+.choice-card input:checked + .choice-card-inner .choice-title {
+  color: var(--yv-saffron-deep);
+}
+
+.choice-desc {
+  font-size: 0.88rem;
+  color: var(--yv-text-muted);
+  line-height: 1.45;
+  margin-bottom: 0.8rem;
+}
+
+.choice-features {
+  padding-top: 0.85rem;
+  border-top: 1px dashed rgba(230, 126, 34, 0.25);
+  font-size: 0.86rem;
+  color: var(--yv-earth);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.choice-features li {
+  list-style: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  line-height: 1.35;
+}
+
+.choice-features li::before {
+  content: "✓";
+  color: var(--yv-forest-green);
+  font-weight: bold;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Membership Notice in Choice Card */
+.membership-notice {
+  margin-top: 1rem;
+  background: #FFF9EE;
+  border: 1.5px solid #F39C12;
+  border-radius: var(--radius-sm);
+  padding: 0.85rem;
+  font-size: 0.82rem;
+  color: var(--yv-earth);
+  line-height: 1.4;
+  box-shadow: 0 2px 6px rgba(243, 156, 18, 0.12);
+  text-align: left;
+}
+
+.membership-notice-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  color: var(--yv-saffron-deep);
+  margin-bottom: 0.35rem;
+  font-size: 0.86rem;
+}
+
+.membership-icon {
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.membership-notice-text {
+  color: var(--yv-text-dark);
+  margin-bottom: 0.65rem;
+  font-size: 0.82rem;
+}
+
+.membership-notice-text a {
+  color: var(--yv-saffron-deep);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+}
+
+.membership-notice-text a:hover {
+  color: var(--yv-saffron);
+}
+
+.membership-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.membership-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.42rem 0.8rem;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.membership-btn-primary {
+  background: var(--yv-saffron);
+  color: #FFFFFF !important;
+  border: 1px solid var(--yv-saffron-deep);
+}
+
+.membership-btn-primary:hover {
+  background: var(--yv-saffron-deep);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(211, 84, 0, 0.25);
+}
+
+.membership-btn-secondary {
+  background: #FFFFFF;
+  color: var(--yv-earth) !important;
+  border: 1px solid var(--yv-border);
+}
+
+.membership-btn-secondary:hover {
+  background: #FDF4E7;
+  border-color: var(--yv-saffron);
+  color: var(--yv-saffron-deep) !important;
+}
+
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.skill-pill-card {
+  position: relative;
+  cursor: pointer;
+  display: block;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.skill-pill-card input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.skill-pill-inner {
+  border: 1.5px solid var(--yv-border);
+  background: #FCFBF7;
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: var(--transition);
+  min-height: 58px;
+}
+
+.skill-pill-card:hover .skill-pill-inner {
+  border-color: var(--yv-saffron);
+  background: white;
+  transform: translateY(-1px);
+  box-shadow: var(--yv-shadow-sm);
+}
+
+.skill-pill-card input:checked + .skill-pill-inner {
+  border-color: var(--yv-saffron-deep);
+  background: #FFF9F2;
+  box-shadow: 0 4px 14px rgba(211, 84, 0, 0.12);
+}
+
+.skill-icon-emoji {
+  font-size: 1.4rem;
+  background: white;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--yv-border);
+  flex-shrink: 0;
+}
+
+.skill-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.skill-info h4 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--yv-earth);
+  line-height: 1.25;
+}
+
+.skill-info p {
+  font-size: 0.76rem;
+  color: var(--yv-text-muted);
+  line-height: 1.25;
+}
+
+/* Multiple-Choice Checkbox Indicator */
+.skill-check-indicator {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--yv-border);
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.skill-check-indicator .check-svg {
+  width: 14px;
+  height: 14px;
+}
+
+.skill-pill-card:hover .skill-check-indicator {
+  border-color: var(--yv-saffron);
+}
+
+.skill-pill-card input:checked + .skill-pill-inner .skill-check-indicator {
+  background: var(--yv-saffron-deep);
+  border-color: var(--yv-saffron-deep);
+  color: #FFFFFF;
+  transform: scale(1.05);
+}
+
+/* Yoga Teaching Details Sub-Box */
+.yoga-teaching-details {
+  margin-top: 1rem;
+  animation: fadeInDown 0.3s ease-out;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.teaching-details-card {
+  background: #FFFDF9;
+  border: 1.5px solid #F39C12;
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  box-shadow: 0 4px 16px rgba(243, 156, 18, 0.12);
+}
+
+.teaching-details-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.teaching-icon {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.teaching-details-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--yv-saffron-deep);
+  margin-bottom: 0.15rem;
+}
+
+.teaching-details-subtitle {
+  font-size: 0.8rem;
+  color: var(--yv-earth);
+}
+
+.teaching-options-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.sub-choice-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #FFFFFF;
+  border: 1.5px solid var(--yv-border);
+  border-radius: var(--radius-full);
+  padding: 0.4rem 0.8rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 500;
+  color: var(--yv-earth);
+  user-select: none;
+}
+
+.sub-choice-pill input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.sub-choice-box {
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  border: 1.5px solid var(--yv-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  color: transparent;
+  background: #FFFFFF;
+  transition: var(--transition);
+  font-weight: bold;
+}
+
+.sub-choice-pill:hover {
+  border-color: var(--yv-saffron);
+  background: #FFFDF9;
+}
+
+.sub-choice-pill input:checked + .sub-choice-box {
+  background: var(--yv-forest-green);
+  border-color: var(--yv-forest-green);
+  color: #FFFFFF;
+}
+
+.sub-choice-pill:has(input:checked) {
+  border-color: var(--yv-forest-green);
+  background: #F4FAF4;
+  color: var(--yv-forest-green);
+  font-weight: 600;
+}
+
+/* Ashram Rules */
+.ashram-rules-card {
+  background: #FEF9F3;
+  border: 1.5px solid var(--yv-saffron-light);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.ashram-rules-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+  color: var(--yv-saffron-deep);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.ashram-rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--yv-earth);
+}
+
+.ashram-rule-item:last-child {
+  margin-bottom: 0;
+}
+
+.rule-number {
+  background: var(--yv-saffron);
+  color: white;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: bold;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Checkbox Row */
+.custom-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  cursor: pointer;
+  padding: 0.95rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--yv-border);
+  background: #FCFBF7;
+  transition: var(--transition);
+  min-height: 48px;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.custom-checkbox-row:hover {
+  background: #FFFFFF;
+  border-color: var(--yv-saffron);
+}
+
+.custom-checkbox-row input[type="checkbox"] {
+  width: 1.35rem;
+  height: 1.35rem;
+  accent-color: var(--yv-saffron);
+  margin-top: 2px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.checkbox-text {
+  font-size: 0.92rem;
+  color: var(--yv-earth);
+  line-height: 1.4;
+}
+
+/* Submit Action Button */
+.form-submit-wrapper {
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--yv-border);
+  text-align: center;
+}
+
+.btn {
+  padding: 0.85rem 1.6rem;
+  min-height: 48px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: var(--transition);
+  border: none;
+  text-decoration: none;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.btn-large {
+  padding: 1rem 2.2rem;
+  font-size: 1.05rem;
+  min-height: 52px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #E67E22 0%, #D35400 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(211, 84, 0, 0.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(211, 84, 0, 0.35);
+}
+
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--yv-earth);
+  border: 1.5px solid var(--yv-border);
+}
+
+.btn-secondary:hover {
+  background: #F5EBE1;
+  border-color: var(--yv-earth-light);
+}
+
+.btn-outline-saffron {
+  background: transparent;
+  color: var(--yv-saffron-deep);
+  border: 1.5px solid var(--yv-saffron);
+}
+
+.btn-outline-saffron:hover {
+  background: var(--yv-saffron-soft);
+}
+
+/* Success Screen */
+.success-screen {
+  text-align: center;
+  padding: 2rem 0.5rem;
+}
+
+.success-icon-badge {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 1.25rem;
+  border-radius: var(--radius-full);
+  background: var(--yv-forest-light);
+  border: 2px solid var(--yv-forest-green);
+  color: var(--yv-forest-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  box-shadow: 0 8px 24px rgba(46, 125, 50, 0.15);
+}
+
+.success-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  color: var(--yv-earth);
+  margin-bottom: 0.6rem;
+  line-height: 1.25;
+}
+
+.success-lead {
+  font-size: clamp(0.92rem, 2.8vw, 1.05rem);
+  color: var(--yv-text-muted);
+  max-width: 600px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.5;
+}
+
+.summary-preview-card {
+  text-align: left;
+  background: #FEFCF9;
+  border: 1px solid var(--yv-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin: 1.5rem auto;
+  max-width: 650px;
+  box-sizing: border-box;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.65rem 0;
+  border-bottom: 1px dashed var(--yv-border);
+  font-size: 0.92rem;
+  gap: 0.75rem;
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-label {
+  color: var(--yv-text-muted);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.summary-val {
+  color: var(--yv-earth);
+  font-weight: 600;
+  text-align: right;
+  word-break: break-word;
+}
+
+.success-actions {
+  display: flex;
+  gap: 0.85rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.75rem;
+}
+
+/* Print Optimization */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  .header-top, .hero-spiritual-banner, .form-submit-wrapper, .success-actions, .btn {
+    display: none !important;
+  }
+  .spiritual-card, .summary-preview-card {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+/* ==========================================================================
+   WIZARD STYLES (One Question Per Step)
+   ========================================================================== */
+
+.progress-bar-container {
+  margin-bottom: 1.5rem;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: var(--yv-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: 0.45rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--yv-saffron-deep), var(--yv-gold));
+  width: 0%;
+  transition: width 0.4s ease;
+  border-radius: var(--radius-full);
+}
+
+.progress-text {
+  font-size: 0.82rem;
+  color: var(--yv-text-muted);
+  text-align: right;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.wizard-step {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.wizard-question {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 4.2vw, 1.85rem);
+  color: var(--yv-saffron-deep);
+  margin-bottom: 1.25rem;
+  line-height: 1.3;
+  text-align: center;
+  hyphens: auto;
+}
+
+.wizard-step .section-desc {
+  text-align: center;
+  margin-top: -0.75rem;
+  margin-bottom: 1.35rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.wizard-input {
+  font-size: 1rem;
+  padding: 0.85rem 1rem;
+  min-height: 48px;
+}
+
+.wizard-nav {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--yv-border);
+  padding-top: 1.5rem;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.wizard-nav-spacer {
+  flex-grow: 1;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (Tablets, Smartphones & Ultra-compact Devices)
+   ========================================================================== */
+
+/* Tablet & Smaller Desktops (max-width: 768px) */
+@media (max-width: 768px) {
+  .hero-spiritual-banner {
+    padding: 1.35rem 1rem 1.1rem;
+  }
+  .main-wrapper {
+    margin: 1.2rem auto 2.5rem;
+    padding: 0 1rem;
+  }
+  .spiritual-card {
+    padding: 1.6rem 1.4rem;
+  }
+  .choice-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Standard Smartphones (max-width: 580px) */
+@media (max-width: 580px) {
+  .header-top {
+    padding: 0.6rem 0.85rem;
+  }
+  .logo-brand {
+    gap: 0.75rem;
+  }
+  .logo-circle {
+    width: 46px;
+    height: 46px;
+  }
+  .brand-text h1 {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+  }
+  .brand-text h2 {
+    font-size: 1.3rem;
+    letter-spacing: 0.3px;
+  }
+
+  .hero-spiritual-banner {
+    padding: 1.15rem 0.85rem 0.95rem;
+  }
+
+  .main-wrapper {
+    margin: 0.75rem auto 2rem;
+    padding: 0 0.65rem;
+  }
+
+  .spiritual-card {
+    padding: 1.25rem 0.95rem;
+    border-radius: var(--radius-md);
+  }
+
+  /* Wizard Navigation for Mobile */
+  .wizard-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.5rem;
+    padding-top: 1.2rem;
+  }
+
+  .wizard-nav-spacer {
+    display: none;
+  }
+
+  .wizard-nav .btn-prev {
+    flex: 1 1 110px;
+    min-height: 48px;
+    font-size: 0.95rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .wizard-nav .btn-next {
+    flex: 1.4 1 130px;
+    min-height: 48px;
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .wizard-nav .btn-submit {
+    flex: 1 1 100%;
+    width: 100%;
+    min-height: 52px;
+    font-size: 1.05rem;
+    order: -1;
+  }
+
+  /* Choice cards */
+  .choice-card-inner {
+    padding: 1.1rem 0.95rem;
+  }
+  .choice-icon {
+    font-size: 1.5rem;
+  }
+  .choice-title {
+    font-size: 1.05rem;
+  }
+  .choice-features {
+    font-size: 0.83rem;
+  }
+
+  /* Membership notice inside 6h choice card */
+  .membership-notice {
+    padding: 0.75rem;
+  }
+  .membership-actions {
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .membership-btn {
+    width: 100%;
+    min-height: 42px;
+  }
+
+  /* Skills grid */
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .skill-pill-inner {
+    padding: 0.75rem 0.85rem;
+  }
+  .skill-info h4 {
+    font-size: 0.9rem;
+  }
+
+  /* Ashram rules */
+  .ashram-rules-card {
+    padding: 1rem 0.85rem;
+  }
+  .ashram-rule-item {
+    font-size: 0.86rem;
+  }
+
+  /* Success screen on mobile */
+  .success-screen {
+    padding: 1.5rem 0.25rem;
+  }
+  .success-icon-badge {
+    width: 64px;
+    height: 64px;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  .summary-preview-card {
+    padding: 1.1rem 0.85rem;
+  }
+  .summary-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding: 0.55rem 0;
+  }
+  .summary-val {
+    text-align: left;
+    max-width: 100%;
+  }
+  .success-actions {
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .success-actions .btn {
+    width: 100%;
+    min-height: 48px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Compact Smartphones (e.g. iPhone SE, width <= 375px) */
+@media (max-width: 375px) {
+  .header-top {
+    padding: 0.5rem 0.65rem;
+  }
+  .logo-circle {
+    width: 40px;
+    height: 40px;
+  }
+  .logo-brand {
+    gap: 0.55rem;
+  }
+  .brand-text h1 {
+    font-size: 0.68rem;
+    letter-spacing: 0.8px;
+  }
+  .brand-text h2 {
+    font-size: 1.15rem;
+  }
+
+  .main-wrapper {
+    padding: 0 0.4rem;
+  }
+  .spiritual-card {
+    padding: 1.1rem 0.75rem;
+  }
+
+  .wizard-question {
+    font-size: 1.25rem;
+  }
+  .form-input, .form-textarea, .wizard-input {
+    padding: 0.7rem 0.8rem;
+  }
+
+  .wizard-nav {
+    flex-direction: column-reverse;
+  }
+  .wizard-nav .btn {
+    width: 100%;
+  }
+}
+
+
+/* ==========================================================================
+   RETURNING KARMA YOGI ENHANCEMENTS (/karmayoga-erneut)
+   ========================================================================== */
+
+.welcome-back-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.9rem;
+  margin-bottom: 0.7rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--yv-saffron-light);
+  color: var(--yv-saffron-deep);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  box-shadow: var(--yv-shadow-sm);
+}
+
+.date-duration-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-full);
+  background: var(--yv-forest-light);
+  border: 1px solid rgba(46, 125, 50, 0.25);
+  color: var(--yv-forest-green);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.date-duration-pill.is-invalid {
+  background: #FDEDEC;
+  border-color: rgba(192, 57, 43, 0.3);
+  color: var(--yv-saffron-dark);
+}

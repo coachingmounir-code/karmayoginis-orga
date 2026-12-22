@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Willkommen zurück – Karma Yoga Anmeldung | Yoga Vidya Nordsee</title>
+  <script>
+    if (location.protocol !== 'file:' && /\/karmayoga-erneut$/.test(location.pathname)) {
+      location.replace(location.pathname + '/' + location.search + location.hash);
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕉️</text></svg>">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header-top">
+    <div class="header-container">
+      <div class="logo-brand">
+        <div class="logo-circle">
+          <img src="logo.svg" alt="Yoga Vidya Logo" class="logo-img">
+        </div>
+        <div class="brand-text">
+          <h1>YOGA VIDYA NORDSEE</h1>
+          <h2>KARMAYOGA ORGA</h2>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Spiritual Banner -->
+  <section class="hero-spiritual-banner">
+    <div class="hero-content">
+      <div class="welcome-back-badge">✨ Schön, dass du wiederkommst</div>
+      <h2 class="hero-title">Karma Yoga Anmeldung für Wiederkehrer</h2>
+      <p class="hero-lead">
+        Wie schön, dass du unser Seminarhaus erneut mit deinem Seva unterstützen möchtest!
+        Da wir dich bereits kennen, brauchen wir diesmal nur kurz die wichtigsten Eckdaten für deinen nächsten Aufenthalt.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Container -->
+  <main class="main-wrapper">
+
+    <!-- Form Card -->
+    <div class="spiritual-card" id="formCard">
+
+      <div id="progressBarContainer" class="progress-bar-container">
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div id="progressText" class="progress-text">Frage 1 von 4</div>
+      </div>
+
+      <form id="karmaYogaReturningForm" onsubmit="handleFormSubmit(event)">
+
+        <!-- Step 1: Name -->
+        <div class="wizard-step" id="step-1">
+          <h3 class="wizard-question">Wie lautet dein Name?</h3>
+          <p class="section-desc">Damit wir deine Anfrage direkt deinem Profil zuordnen können.</p>
+          <div class="form-group">
+            <label class="form-label" for="fullName">Vor- und Nachname <span class="required-star">*</span></label>
+            <input type="text" id="fullName" name="fullName" class="form-input wizard-input" placeholder="z. B. Lisa Müller" autocomplete="name" required>
+          </div>
+          <div class="form-group" style="margin-top: 1rem;">
+            <label class="form-label" for="spiritualName">Spiritueller Name <span class="form-help">(falls vorhanden)</span></label>
+            <input type="text" id="spiritualName" name="spiritualName" class="form-input wizard-input" placeholder="z. B. Gayatri, Anand...">
+          </div>
+        </div>
+
+        <!-- Step 2: Zeitraum -->
+        <div class="wizard-step" id="step-2" style="display:none;">
+          <h3 class="wizard-question">Wann möchtest du zu uns kommen?</h3>
+          <p class="section-desc">Gib bitte deinen gewünschten Anreise- und Abreisezeitraum an.</p>
+          <div class="form-group">
+            <label class="form-label" for="arrivalDate">Geplante Anreise <span class="required-star">*</span></label>
+            <input type="date" id="arrivalDate" name="arrivalDate" class="form-input wizard-input" required>
+          </div>
+          <div class="form-group" style="margin-top: 1rem;">
+            <label class="form-label" for="departureDate">Geplante Abreise <span class="required-star">*</span></label>
+            <input type="date" id="departureDate" name="departureDate" class="form-input wizard-input" required>
+          </div>
+          <div id="dateDurationPill" class="date-duration-pill" style="display:none;"></div>
+        </div>
+
+        <!-- Step 3: Karma Yoga Modell -->
+        <div class="wizard-step" id="step-3" style="display:none;">
+          <h3 class="wizard-question">Wie möchtest du uns diesmal helfen?</h3>
+          <p class="section-desc">Wähle das Modell, das für deinen nächsten Aufenthalt am besten passt:</p>
+          <div class="choice-card-grid">
+            <label class="choice-card">
+              <input type="radio" name="karmaModel" value="6h" checked>
+              <div class="choice-card-inner">
+                <div class="choice-badge-top">
+                  <div class="choice-badge-left">
+                    <span class="choice-icon">✨</span>
+                    <span class="choice-status-pill">100% • 6 Std. / Tag</span>
+                  </div>
+                  <div class="choice-check-indicator" aria-hidden="true" title="Ausgewählt">
+                    <svg class="check-svg" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                  </div>
+                </div>
+                <h4 class="choice-title">6 Stunden täglich (100%)</h4>
+                <p class="choice-desc">Vollzeit-Mithilfe &amp; tiefes Eintauchen in die Ashram-Gemeinschaft inkl. freier Kost &amp; Logis.</p>
+                <ul class="choice-features">
+                  <li><span><strong>6 Stunden Seva</strong> tägliche Mithilfe in deinem Wunschbereich</span></li>
+                  <li><span><strong>Kostenfreie Unterkunft &amp; bio-vegetarische Vollverpflegung</strong> (Kost &amp; Logis frei)</span></li>
+                  <li><span><strong>Freie Teilnahme</strong> an täglicher Meditation, Mantra-Singen (Satsang) &amp; Vorträgen</span></li>
+                  <li><span><strong>Freie Teilnahme</strong> an den täglichen offenen Yogastunden</span></li>
+                  <li><span><strong>Gelebte Spiritualität</strong> &amp; intensive Ashram-Gemeinschaft</span></li>
+                </ul>
+
+                <!-- Hinweis zur Vereinsmitgliedschaft -->
+                <div class="membership-notice" onclick="event.stopPropagation()">
+                  <div class="membership-notice-header">
+                    <span class="membership-icon">📜</span>
+                    <span><strong>Hinweis:</strong> Yoga Vidya Vereinsmitgliedschaft</span>
+                  </div>
+                  <p class="membership-notice-text">
+                    Für das 6-Stunden-Modell (100% Seva) ist eine aktive Mitgliedschaft im <a href="https://www.yoga-vidya.de/netzwerk/yogavidya0/mitglied-werden/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"><em>Yoga Vidya e.V.</em></a> erforderlich (Jahresbeitrag 15&nbsp;€).
+                  </p>
+                  <div class="membership-actions">
+                    <a href="https://www.yoga-vidya.de/netzwerk/yogavidya0/aufnahmeantrag-yoga-vidya-ev/" target="_blank" rel="noopener noreferrer" class="membership-btn membership-btn-primary" onclick="event.stopPropagation()">
+                      🌐 Online ausfüllen &amp; Mitglied werden
+                    </a>
+                    <a href="https://www.yoga-vidya.de/fileadmin/yv/BYV/Dateien_f%C3%BCr_den_Mitgliederbereich/Aufnahmeantrag_Yoga_Vidya_eV.pdf" target="_blank" rel="noopener noreferrer" class="membership-btn membership-btn-secondary" onclick="event.stopPropagation()">
+                      📥 Aufnahmeantrag (PDF / Infos)
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="karmaModel" value="3h">
+              <div class="choice-card-inner">
+                <div class="choice-badge-top">
+                  <div class="choice-badge-left">
+                    <span class="choice-icon">🧘‍♀️</span>
+                    <span class="choice-status-pill">50% • 3 Std. / Tag</span>
+                  </div>
+                  <div class="choice-check-indicator" aria-hidden="true" title="Ausgewählt">
+                    <svg class="check-svg" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                  </div>
+                </div>
+                <h4 class="choice-title">50% (3 Stunden täglich)</h4>
+                <p class="choice-desc">Teilzeit-Mithilfe mit viel Freiraum für eigene Praxis, Seminare &amp; persönliche Erholung.</p>
+                <ul class="choice-features">
+                  <li><span><strong>3 Stunden Seva</strong> tägliche Mithilfe im Seminarhaus</span></li>
+                  <li><span><strong>50% Ermäßigung</strong> auf Unterkunft &amp; bio-vegetarische Vollverpflegung</span></li>
+                  <li><span><strong>Viel Freizeit</strong> für eigene Yogastunden, Seminare &amp; Nordsee-Spaziergänge</span></li>
+                  <li><span><strong>Freie Teilnahme</strong> an Satsangs &amp; offenen Yogastunden</span></li>
+                  <li><span><strong>Ideal</strong> zur Verbindung von Erholung &amp; Seva</span></li>
+                </ul>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 4: Einsatzbereiche -->
+        <div class="wizard-step" id="step-4" style="display:none;">
+          <h3 class="wizard-question">Wo möchtest du diesmal mithelfen?</h3>
+          <p class="section-desc">Wähle die Bereiche aus, die dir Freude machen. (Mehrfachauswahl möglich)</p>
+          <div class="skills-grid">
+            <label class="skill-pill-card">
+              <input type="checkbox" name="workAreas" value="kitchen" checked>
+              <div class="skill-pill-inner">
+                <span class="skill-icon-emoji">🥗</span>
+                <div class="skill-info">
+                  <h4>Parvati Küchenteam</h4>
+                  <p>Schnippeln, Buffet &amp; Abwasch</p>
+                </div>
+                <div class="skill-check-indicator" aria-hidden="true">
+                  <svg class="check-svg" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                </div>
+              </div>
+            </label>
+            <label class="skill-pill-card">
+              <input type="checkbox" name="workAreas" value="housekeeping">
+              <div class="skill-pill-inner">
+                <span class="skill-icon-emoji">🧹</span>
+                <div class="skill-info">
+                  <h4>Sattva Team</h4>
+                  <p>Zimmerpflege &amp; putzen</p>
+                </div>
+                <div class="skill-check-indicator" aria-hidden="true">
+                  <svg class="check-svg" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                </div>
+              </div>
+            </label>
+            <label class="skill-pill-card">
+              <input type="checkbox" name="workAreas" value="vishnu">
+              <div class="skill-pill-inner">
+                <span class="skill-icon-emoji">🌿</span>
+                <div class="skill-info">
+                  <h4>Vishnu Team</h4>
+                  <p>Garten, Reparaturen, Handwerk</p>
+                </div>
+                <div class="skill-check-indicator" aria-hidden="true">
+                  <svg class="check-svg" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                </div>
+              </div>
+            </label>
+            <label class="skill-pill-card">
+              <input type="checkbox" name="workAreas" value="yoga_teaching">
+              <div class="skill-pill-inner">
+                <span class="skill-icon-emoji">🧘</span>
+                <div class="skill-info">
+                  <h4>Yoga unterrichten</h4>
+                  <p>Yogastunden, Meditation &amp; Pranayama</p>
+                </div>
+                <div class="skill-check-indicator" aria-hidden="true">
+                  <svg class="check-svg" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                </div>
+              </div>
+            </label>
+            <label class="skill-pill-card">
+              <input type="checkbox" name="workAreas" value="music_tech">
+              <div class="skill-pill-inner">
+                <span class="skill-icon-emoji">🎵</span>
+                <div class="skill-info">
+                  <h4>Musik, Kirtan &amp; Satsang</h4>
+                  <p>Harmonium, Tontechnik</p>
+                </div>
+                <div class="skill-check-indicator" aria-hidden="true">
+                  <svg class="check-svg" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                  </svg>
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="wizard-nav">
+          <button type="button" class="btn btn-secondary btn-prev" id="btnPrev" style="display:none;" onclick="prevStep()">← Zurück</button>
+          <div class="wizard-nav-spacer"></div>
+          <button type="button" class="btn btn-primary btn-next" id="btnNext" onclick="nextStep()">Weiter →</button>
+          <button type="submit" class="btn btn-primary btn-submit" id="btnSubmit" style="display:none;">🙏 Anmeldung absenden</button>
+        </div>
+
+      </form>
+
+      <!-- SUCCESS CONFIRMATION (Shown after submission) -->
+      <div id="successScreen" style="display: none;" class="success-screen">
+        <div class="success-icon-badge">ॐ</div>
+        <h3 class="success-title">Willkommen zurück &amp; Om Shanti!</h3>
+        <p class="success-lead">
+          Deine Karma-Yoga-Anfrage wurde erfasst. Wir freuen uns schon sehr auf ein Wiedersehen und dein Seva im Seminarhaus!
+        </p>
+
+        <div class="summary-preview-card" id="summaryPreviewBox">
+          <!-- Filled dynamically by JavaScript -->
+        </div>
+
+        <div class="success-actions">
+          <button type="button" class="btn btn-primary" onclick="window.print()">
+            🖨️ Anmeldung drucken / als PDF speichern
+          </button>
+          <button type="button" class="btn btn-outline-saffron" onclick="sendViaEmail()">
+            ✉️ Per E-Mail an das Seminarhaus senden
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="startNewForm()">
+            🔄 Neue Anfrage
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

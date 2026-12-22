@@ -41,6 +41,17 @@ Eine übersichtliche, einladende und spirituell gestaltete Web-Seite im **Yoga V
 
 ---
 
+## 🔁 Zweite Unterseite für Wiederkehrer (`/karmayoga-erneut`)
+
+Unter [karmayoga-erneut/index.html](file:///Users/macbook/Documents/GitHub/karmayoginis-orga/karmayoga-erneut/index.html) steht eine eigenständige, bewusst nicht von der Hauptseite verlinkte Unterseite (für `yvn-orga.de/karmayoga-erneut`) für bereits bekannte Karma Yoginis & Karma Yogis bereit. Sie verwendet dasselbe Design und reduziert den Fragebogen auf 4 Schritte:
+
+1. **Name** (Vor- und Nachname + optional spiritueller Name)
+2. **Zeitraum** (Geplante Anreise & Abreise inkl. automatischer Dauer-Anzeige)
+3. **Karma-Yoga-Modell** (100% / 6 Std. oder 50% / 3 Std.)
+4. **Einsatzbereiche** (Parvati Küchenteam, Sattva Team, Vishnu Team, Yoga unterrichten, Musik, Kirtan & Satsang)
+
+---
+
 ## 🚀 Öffnen & Nutzen
 
-Einfach die Datei [index.html](file:///Users/macbook/Documents/GitHub/Karmayoginis%20Orga/index.html) mit einem Doppelklick im Browser öffnen oder über einen lokalen Webserver bereitstellen.
+Einfach die Datei [index.html](file:///Users/macbook/Documents/GitHub/karmayoginis-orga/index.html) (Erst-Anmeldung) bzw. [karmayoga-erneut/index.html](file:///Users/macbook/Documents/GitHub/karmayoginis-orga/karmayoga-erneut/index.html) (Wiederkehrer) im Browser öffnen oder über einen Webserver bereitstellen.
