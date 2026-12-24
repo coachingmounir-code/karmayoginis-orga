@@ -52,6 +52,47 @@ Unter [karmayoga-erneut/index.html](file:///Users/macbook/Documents/GitHub/karma
 
 ---
 
-## 🚀 Öffnen & Nutzen
+## 📋 Passwortgeschützte Übersichts-Unterseite (`/uebersicht`)
 
-Einfach die Datei [index.html](file:///Users/macbook/Documents/GitHub/karmayoginis-orga/index.html) (Erst-Anmeldung) bzw. [karmayoga-erneut/index.html](file:///Users/macbook/Documents/GitHub/karmayoginis-orga/karmayoga-erneut/index.html) (Wiederkehrer) im Browser öffnen oder über einen Webserver bereitstellen.
+Unter [uebersicht/index.html](file:///Users/macbook/Documents/GitHub/karmayoginis-orga/uebersicht/index.html) steht eine bewusst nicht öffentlich verlinkte, **passwortgeschützte Übersichtsseite** (`yvn-orga.de/uebersicht`) bereit. Dort laufen alle Anmeldungen aus beiden Formularen (`/` und `/karmayoga-erneut`) automatisch zusammen:
+
+- **Übersichtliche Liste** mit Kennzeichnung (*Erst-Anmeldung* vs. *Wiederkehrer*)
+- **Filter & Suche** nach Typ, Status (*Neu*, *In Klärung*, *Bestätigt*, *Abgesagt*, *Archiviert*), Einsatzbereich und Freitext
+- **Detailansicht** mit allen Angaben, internen Team-Notizen, E-Mail-Versandprotokoll und Nachsenden-Funktion
+- **CSV-Export** (Excel-kompatibel)
+- **E-Mail-Verteiler** direkt im Browser erweiterbar (weitere Adressen, Filter nach Formular-Typ oder Einsatzbereich, sowie optionale Eingangsbestätigung an Bewerber)
+
+---
+
+## ✉️ Automatischer E-Mail-Versand (Resend)
+
+Bei jeder neuen Anmeldung (Erst-Anmeldung & Wiederkehrer) verschickt das Node.js-Backend automatisch eine formatierte HTML- & Text-E-Mail über **Resend** an **`seminarplanung@nordsee.yoga-vidya.de`** (und alle weiteren im Verteiler oder in `.env` hinterlegten Empfänger).
+
+---
+
+## 🚀 Starten & Einrichten (Node.js Backend)
+
+1. **Abhängigkeiten installieren:**
+   ```bash
+   npm install
+   ```
+
+2. **Umgebungsvariablen anlegen:**
+   ```bash
+   cp .env.example .env
+   ```
+   In `.env` mindestens setzen:
+   - `ADMIN_PASSWORD`: Passwort für `/uebersicht`
+   - `RESEND_API_KEY`: API-Key aus dem Resend-Dashboard
+   - `EMAIL_FROM`: Verifizierte Absenderadresse (z. B. `Karma Yoga Nordsee <anmeldung@yvn-orga.de>`)
+   - `DEFAULT_EMAIL_RECIPIENTS`: Standardmäßig `seminarplanung@nordsee.yoga-vidya.de`
+
+3. **Server starten:**
+   ```bash
+   npm start
+   ```
+   - Erst-Anmeldung: `http://localhost:3000/`
+   - Wiederkehrer: `http://localhost:3000/karmayoga-erneut/`
+   - Übersicht (passwortgeschützt): `http://localhost:3000/uebersicht/`
+
+Alternativ liegt auch ein `Dockerfile` für den Betrieb in Docker/Coolify bei (Datenverzeichnis `/app/data` als Volume mounten).

@@ -325,6 +325,9 @@
           </label>
         </div>
 
+        <!-- Inline Error Box -->
+        <div id="submitErrorBox" role="alert" style="display:none; margin-top: 1.25rem; padding: 0.9rem 1.1rem; border-radius: 10px; background: #FDEDEC; border: 1px solid #F5B7B1; color: #922B21; font-size: 0.95rem; font-weight: 500;"></div>
+
         <!-- Navigation Buttons -->
         <div class="wizard-nav">
           <button type="button" class="btn btn-secondary btn-prev" id="btnPrev" style="display:none;" onclick="prevStep()">← Zurück</button>
@@ -340,8 +343,8 @@
       <div id="successScreen" style="display: none;" class="success-screen">
         <div class="success-icon-badge">ॐ</div>
         <h3 class="success-title">Herzlichen Dank &amp; Om Shanti!</h3>
-        <p class="success-lead">
-          Deine Karma-Yoga-Anfrage wurde erfolgreich übermittelt. Wir freuen uns sehr auf dich und dein Seva!
+        <p class="success-lead" id="successLeadText">
+          Deine Karma-Yoga-Anfrage wurde erfolgreich gespeichert und automatisch an unser Ashram-Team weitergeleitet. Wir freuen uns sehr auf dich und dein Seva!
         </p>
 
         <div class="summary-preview-card" id="summaryPreviewBox">
@@ -353,7 +356,7 @@
             🖨️ Anmeldung drucken / als PDF speichern
           </button>
           <button type="button" class="btn btn-outline-saffron" onclick="sendViaEmail()">
-            ✉️ Per E-Mail an den Ashram senden
+            ✉️ Rückfrage per E-Mail schreiben
           </button>
           <button type="button" class="btn btn-secondary" onclick="startNewForm()">
             🔄 Neuer Fragebogen

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Anmeldungen Übersicht | Yoga Vidya Nordsee</title>
+  <script>
+    if (location.protocol !== 'file:' && /\/uebersicht$/.test(location.pathname)) {
+      location.replace(location.pathname + '/' + location.search + location.hash);
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕉️</text></svg>">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header-top">
+    <div class="header-container">
+      <div class="logo-brand">
+        <div class="logo-circle">
+          <img src="/logo.svg" alt="Yoga Vidya Logo" class="logo-img">
+        </div>
+        <div class="brand-text">
+          <h1>YOGA VIDYA NORDSEE</h1>
+          <h2>KARMAYOGA ÜBERSICHT</h2>
+        </div>
+      </div>
+
+      <div id="headerActions" class="header-actions" style="display: none;">
+        <button type="button" class="btn btn-outline btn-sm" id="btnOpenEmailConfig" title="Automatische E-Mail-Empfänger verwalten">
+          ⚙️ E-Mail-Verteiler
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnExportCsv" title="Gefilterte Liste als CSV für Excel herunterladen">
+          📥 CSV-Export
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnLogout">
+          Abmelden
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN VIEW -->
+  <main id="loginView" class="login-wrapper" style="display: none;">
+    <div class="login-card">
+      <div class="login-badge">🔒</div>
+      <h2 class="login-title">Geschützte Anmeldeübersicht</h2>
+      <p class="login-desc">
+        Bitte gib das Team-Passwort ein, um alle Karma-Yoga-Anmeldungen (Erst-Anmeldungen &amp; Wiederkehrer) einzusehen.
+      </p>
+
+      <div id="loginConfigWarning" class="alert alert-warning" style="display: none;">
+        ⚠️ Auf dem Server ist noch kein <code>ADMIN_PASSWORD</code> in der <code>.env</code>-Datei konfiguriert.
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label" for="adminPasswordInput">Team-Passwort</label>
+          <input
+            type="password"
+            id="adminPasswordInput"
+            class="form-input"
+            placeholder="Passwort eingeben..."
+            autocomplete="current-password"
+            required
+          >
+        </div>
+        <div id="loginError" class="alert alert-error" style="display: none;"></div>
+        <button type="submit" id="btnLoginSubmit" class="btn btn-primary btn-full">
+          Anmelden
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- DASHBOARD VIEW -->
+  <main id="dashboardView" class="dashboard-wrapper" style="display: none;">
+
+    <!-- Resend setup banner (only shown when RESEND_API_KEY is not configured yet) -->
+    <div id="resendNotice" class="alert alert-warning banner-notice" style="display: none;">
+      <div>
+        <strong>Hinweis zum E-Mail-Versand:</strong> Der <code>RESEND_API_KEY</code> ist auf dem Server noch nicht eingetragen. Alle Anmeldungen werden bereits sicher hier gespeichert; sobald der Resend-API-Key in der <code>.env</code> hinterlegt ist, gehen die E-Mails automatisch raus.
+      </div>
+    </div>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid" aria-label="Zusammenfassung">
+      <div class="kpi-card">
+        <span class="kpi-label">Gesamt-Anmeldungen</span>
+        <span class="kpi-value" id="kpiTotal">0</span>
+        <span class="kpi-sub">Beide Formulare zusammen</span>
+      </div>
+      <div class="kpi-card kpi-highlight">
+        <span class="kpi-label">Neu / Offen</span>
+        <span class="kpi-value" id="kpiNew">0</span>
+        <span class="kpi-sub">Warten auf Bearbeitung</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">🌱 Erst-Anmeldungen</span>
+        <span class="kpi-value" id="kpiFirst">0</span>
+        <span class="kpi-sub">Über die Hauptseite</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">🔁 Wiederkehrer</span>
+        <span class="kpi-value" id="kpiReturning">0</span>
+        <span class="kpi-sub">Über /karmayoga-erneut</span>
+      </div>
+    </section>
+
+    <!-- Toolbar Card -->
+    <section class="toolbar-card">
+      <div class="toolbar-top">
+        <div class="source-tabs" role="tablist" aria-label="Formulartyp filtern">
+          <button type="button" class="tab-pill active" data-source="all">Alle</button>
+          <button type="button" class="tab-pill" data-source="erst-anmeldung">🌱 Erst-Anmeldung</button>
+          <button type="button" class="tab-pill" data-source="wiederkehrer">🔁 Wiederkehrer</button>
+        </div>
+
+        <div class="toolbar-right-info">
+          <span id="resultCountText" class="result-count">0 Einträge</span>
+          <button type="button" class="btn btn-outline btn-sm" id="btnRefresh" title="Liste neu laden">
+            🔄 Aktualisieren
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-filters">
+        <div class="filter-field filter-search">
+          <input
+            type="search"
+            id="searchInput"
+            class="form-input"
+            placeholder="🔍 Suchen nach Name, spirituellem Name, E-Mail, Telefon, Fähigkeiten..."
+          >
+        </div>
+        <div class="filter-field">
+          <select id="statusFilter" class="form-select" aria-label="Nach Status filtern">
+            <option value="all">Alle Status</option>
+            <option value="neu">Neu</option>
+            <option value="in_klaerung">In Klärung</option>
+            <option value="bestaetigt">Bestätigt</option>
+            <option value="abgesagt">Abgesagt</option>
+            <option value="archiviert">Archiviert</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <select id="areaFilter" class="form-select" aria-label="Nach Einsatzbereich filtern">
+            <option value="all">Alle Bereiche</option>
+            <option value="kitchen">🥗 Parvati Küchenteam</option>
+            <option value="housekeeping">🧹 Sattva Team</option>
+            <option value="vishnu">🌿 Vishnu Team</option>
+            <option value="yoga_teaching">🧘 Yoga unterrichten</option>
+            <option value="music_tech">🎵 Musik, Kirtan &amp; Satsang</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <select id="sortSelect" class="form-select" aria-label="Sortierung">
+            <option value="newest">Neueste zuerst</option>
+            <option value="arrival_asc">Anreise (bald zuerst)</option>
+            <option value="name_asc">Name (A–Z)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Submissions List -->
+    <section class="list-card">
+      <div id="loadingState" class="empty-state" style="display: none;">
+        Lade Anmeldungen...
+      </div>
+
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <div class="empty-icon">📋</div>
+        <h3>Noch keine passenden Anmeldungen</h3>
+        <p>Sobald sich jemand über die Erst-Anmeldung oder die Wiederkehrer-Seite einträgt, erscheint der Eintrag automatisch hier.</p>
+      </div>
+
+      <div class="table-scroll" id="tableContainer" style="display: none;">
+        <table class="submissions-table">
+          <thead>
+            <tr>
+              <th>Eingegangen</th>
+              <th>Typ</th>
+              <th>Name &amp; Kontakt</th>
+              <th>Zeitraum</th>
+              <th>Modell</th>
+              <th>Einsatzbereiche</th>
+              <th>Status</th>
+              <th>E-Mail</th>
+              <th class="col-actions">Details</th>
+            </tr>
+          </thead>
+          <tbody id="submissionsTbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Mobile Card List -->
+      <div id="mobileCards" class="mobile-cards" style="display: none;"></div>
+    </section>
+
+  </main>
+
+  <!-- DETAIL MODAL -->
+  <div id="detailModal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <div id="detailSourceBadge"></div>
+          <h3 id="detailModalTitle" class="modal-title">Anmeldedetails</h3>
+          <div id="detailSubtitle" class="modal-subtitle"></div>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseDetail" aria-label="Schließen">✕</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger-outline btn-sm" id="btnDeleteSubmission">🗑️ Löschen</button>
+        <div class="modal-footer-right">
+          <button type="button" class="btn btn-outline btn-sm" id="btnResendEmail">✉️ E-Mail erneut senden</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSaveDetail">💾 Status &amp; Notiz speichern</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMAIL DISTRIBUTION CONFIG MODAL -->
+  <div id="emailConfigModal" class="modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="emailConfigTitle">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="emailConfigTitle" class="modal-title">⚙️ Automatischer E-Mail-Verteiler</h3>
+          <div class="modal-subtitle">Lege fest, welche Adressen automatisch benachrichtigt werden, sobald sich jemand einträgt.</div>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseEmailConfig" aria-label="Schließen">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="emailMailerStatusBox" class="mailer-status-box"></div>
+
+        <div class="rules-header">
+          <h4>Empfänger-Regeln</h4>
+          <button type="button" class="btn btn-outline btn-sm" id="btnAddRule">+ Weitere E-Mail hinzufügen</button>
+        </div>
+        <div id="emailRulesList" class="email-rules-list"></div>
+
+        <div class="confirmation-toggle-box">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="chkApplicantConfirmation">
+            <span>
+              <strong>Automatische Eingangsbestätigung an Bewerber senden</strong><br>
+              <small>Sendet dem Karma Yogi automatisch eine Bestätigungs-E-Mail (sofern eine E-Mail-Adresse angegeben wurde).</small>
+            </span>
+          </label>
+          <div id="confirmationSubjectWrap" style="margin-top: 0.75rem; display: none;">
+            <label class="form-label" for="applicantConfirmationSubject">Betreff der Eingangsbestätigung</label>
+            <input type="text" id="applicantConfirmationSubject" class="form-input">
+          </div>
+        </div>
+
+        <div id="emailConfigFeedback" class="alert" style="display: none; margin-top: 1rem;"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost btn-sm" id="btnCancelEmailConfig">Abbrechen</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnSaveEmailConfig">💾 Verteiler speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" style="display: none;" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

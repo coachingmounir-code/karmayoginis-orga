@@ -98,10 +98,27 @@ function getFormData() {
   };
 }
 
-// Validation & Form Submission
-function handleFormSubmit(e) {
-  e.preventDefault();
+let lastSubmittedData = null;
+let isSubmitting = false;
 
+function setSubmitError(message) {
+  const box = document.getElementById("submitErrorBox");
+  if (!box) return;
+  if (message) {
+    box.textContent = message;
+    box.style.display = "block";
+  } else {
+    box.textContent = "";
+    box.style.display = "none";
+  }
+}
+
+// Validation & Form Submission
+async function handleFormSubmit(e) {
+  e.preventDefault();
+  if (isSubmitting) return;
+
+  setSubmitError("");
   const data = getFormData();
 
   // Validate Dates
@@ -117,15 +134,50 @@ function handleFormSubmit(e) {
     return;
   }
 
-  // Render Confirmation
-  showSuccess(data);
+  const submitBtn = document.getElementById("btnSubmit");
+  const originalLabel = submitBtn ? submitBtn.innerHTML : "";
+  isSubmitting = true;
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = "⏳ Wird übermittelt...";
+  }
 
-  // Clear draft
-  localStorage.removeItem(STORAGE_DRAFT_KEY);
+  try {
+    const response = await fetch("/api/submissions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...data,
+        source: "erst-anmeldung"
+      })
+    });
+
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.ok) {
+      throw new Error(result.error || "Die Anmeldung konnte leider nicht übermittelt werden.");
+    }
+
+    lastSubmittedData = data;
+    showSuccess(data);
+    localStorage.removeItem(STORAGE_DRAFT_KEY);
+  } catch (err) {
+    console.error("Submit error:", err);
+    setSubmitError(
+      err?.message ||
+      "Verbindungsfehler beim Übermitteln. Bitte überprüfe deine Internetverbindung und versuche es noch einmal."
+    );
+  } finally {
+    isSubmitting = false;
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalLabel;
+    }
+  }
 }
 
 function showSuccess(data) {
   const form = document.getElementById("karmaYogaForm");
+  const progressBarContainer = document.getElementById("progressBarContainer");
   const successScreen = document.getElementById("successScreen");
   const summaryBox = document.getElementById("summaryPreviewBox");
 
@@ -183,17 +235,18 @@ function showSuccess(data) {
   `;
 
   form.style.display = "none";
+  if (progressBarContainer) progressBarContainer.style.display = "none";
   successScreen.style.display = "block";
   scrollToCard();
 }
 
 function sendViaEmail() {
-  const data = getFormData();
+  const data = lastSubmittedData || getFormData();
   const subject = encodeURIComponent(`Karma Yoga Anmeldung: ${data.fullName} (${data.karmaModel === "6h" ? "6 Std. 100%" : "3 Std. 50%"})`);
 
   const body = encodeURIComponent(
     `Om Namo Narayanaya liebe Ashram-Leitung,\n\n` +
-    `ich möchte mich gerne für Karma Yoga im Ashram anmelden:\n\n` +
+    `ich habe mich soeben für Karma Yoga im Ashram angemeldet und habe noch eine Rückfrage:\n\n` +
     `• Name: ${data.fullName} ${data.spiritualName ? `(${data.spiritualName})` : ""}\n` +
     `• Zeitraum: ${formatDate(data.arrivalDate)} bis ${formatDate(data.departureDate)}\n` +
     `• Gewähltes Modell: ${data.karmaModel === "6h" ? "6 Stunden täglich (100% Seva • Kost & Logis frei)" : "50% (3 Stunden täglich • Freiraum für Praxis)"}\n` +
@@ -205,17 +258,21 @@ function sendViaEmail() {
     `• Yoga-Erfahrung: ${data.yogaExperience}\n` +
     `• Motivation: ${data.motivation}\n` +
     (data.healthAndDiet ? `• Ernährung/Gesundheit: ${data.healthAndDiet}\n` : "") +
-    `\nIch freue mich sehr auf eure Rückmeldung!\n\nHerzliche Grüße & Om Shanti,\n${data.fullName}`
+    `\nHerzliche Grüße & Om Shanti,\n${data.fullName}`
   );
-  window.location.href = `mailto:karmayoga@yoga-vidya-seminarhaus.de?subject=${subject}&body=${body}`;
+  window.location.href = `mailto:seminarplanung@nordsee.yoga-vidya.de?subject=${subject}&body=${body}`;
 }
 
 function startNewForm() {
   const form = document.getElementById("karmaYogaForm");
+  const progressBarContainer = document.getElementById("progressBarContainer");
   const successScreen = document.getElementById("successScreen");
   form.reset();
   localStorage.removeItem(STORAGE_DRAFT_KEY);
+  lastSubmittedData = null;
+  setSubmitError("");
   form.style.display = "block";
+  if (progressBarContainer) progressBarContainer.style.display = "block";
   successScreen.style.display = "none";
   scrollToCard();
 }

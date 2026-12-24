@@ -16,6 +16,19 @@ const AREA_LABELS = {
 let currentStep = 1;
 const totalSteps = 4;
 let lastSubmittedData = null;
+let isSubmitting = false;
+
+function setSubmitError(message) {
+  const box = document.getElementById("submitErrorBox");
+  if (!box) return;
+  if (message) {
+    box.textContent = message;
+    box.style.display = "block";
+  } else {
+    box.textContent = "";
+    box.style.display = "none";
+  }
+}
 
 // Initial Setup
 document.addEventListener("DOMContentLoaded", () => {
@@ -147,9 +160,11 @@ function getFormData() {
 }
 
 // Validation & Form Submission
-function handleFormSubmit(e) {
+async function handleFormSubmit(e) {
   e.preventDefault();
+  if (isSubmitting) return;
 
+  setSubmitError("");
   const data = getFormData();
 
   // Validate Dates
@@ -168,9 +183,45 @@ function handleFormSubmit(e) {
     return;
   }
 
-  lastSubmittedData = data;
-  showSuccess(data);
-  localStorage.removeItem(STORAGE_DRAFT_KEY);
+  const submitBtn = document.getElementById("btnSubmit");
+  const originalLabel = submitBtn ? submitBtn.innerHTML : "";
+  isSubmitting = true;
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = "⏳ Wird übermittelt...";
+  }
+
+  try {
+    const response = await fetch("/api/submissions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...data,
+        source: "wiederkehrer"
+      })
+    });
+
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.ok) {
+      throw new Error(result.error || "Die Anmeldung konnte leider nicht übermittelt werden.");
+    }
+
+    lastSubmittedData = data;
+    showSuccess(data);
+    localStorage.removeItem(STORAGE_DRAFT_KEY);
+  } catch (err) {
+    console.error("Submit error:", err);
+    setSubmitError(
+      err?.message ||
+      "Verbindungsfehler beim Übermitteln. Bitte überprüfe deine Internetverbindung und versuche es noch einmal."
+    );
+  } finally {
+    isSubmitting = false;
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalLabel;
+    }
+  }
 }
 
 function showSuccess(data) {
@@ -230,15 +281,15 @@ function sendViaEmail() {
 
   const body = encodeURIComponent(
     `Om Namo Narayanaya liebe Ashram-Leitung,\n\n` +
-    `ich war bereits als Karma Yogi bei euch und möchte mich gerne erneut anmelden:\n\n` +
+    `ich habe mich soeben als Wiederkehrer für Karma Yoga angemeldet und habe noch eine Rückfrage:\n\n` +
     `• Name: ${data.fullName}${data.spiritualName ? ` (${data.spiritualName})` : ""}\n` +
     `• Zeitraum: ${formatDate(data.arrivalDate)} bis ${formatDate(data.departureDate)}${durationSuffix}\n` +
     `• Gewähltes Modell: ${data.karmaModel === "6h" ? "6 Stunden täglich (100% Seva • Kost & Logis frei)" : "50% (3 Stunden täglich • Freiraum für Praxis)"}\n` +
     `• Einsatzbereiche: ${(data.workAreas || []).map(a => AREA_LABELS[a] || a).join(", ")}\n` +
-    `\nIch freue mich sehr auf ein Wiedersehen und eure Rückmeldung!\n\nHerzliche Grüße & Om Shanti,\n${data.fullName}`
+    `\nHerzliche Grüße & Om Shanti,\n${data.fullName}`
   );
 
-  window.location.href = `mailto:karmayoga@yoga-vidya-seminarhaus.de?subject=${subject}&body=${body}`;
+  window.location.href = `mailto:seminarplanung@nordsee.yoga-vidya.de?subject=${subject}&body=${body}`;
 }
 
 function startNewForm() {
@@ -249,6 +300,7 @@ function startNewForm() {
   form.reset();
   localStorage.removeItem(STORAGE_DRAFT_KEY);
   lastSubmittedData = null;
+  setSubmitError("");
   ensureDefaultDates();
   updateDateDuration();
 
